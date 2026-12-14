@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Angelo Rojas Palacios · Portafolio</title>
+  <meta name="claude:search"
+    content="Portafolio web personal de Angelo Rojas Palacios, desarrollador web de Lima, Perú. Portada con un globo terráqueo 3D holográfico y la hora actual, más sobre mí, habilidades, experiencia, proyectos y contacto. Estética creativa inspirada en Half-Life (traje HEV, Black Mesa) con modo claro y oscuro.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dfe3e0;
+      --bg2: #d0d6d2;
+      --fg: #1d2326;
+      --mut: #4d5a5f;
+      --ac: #c85a00;
+      --panel: rgba(255, 255, 255, .5);
+      --line: rgba(29, 35, 38, .28);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #130e08;
+        --bg2: #1c150b;
+        --fg: #f4e7cd;
+        --mut: #b3a07a;
+        --ac: #ff9d00;
+        --panel: rgba(255, 157, 0, .07);
+        --line: rgba(255, 157, 0, .38)
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #130e08;
+      --bg2: #1c150b;
+      --fg: #f4e7cd;
+      --mut: #b3a07a;
+      --ac: #ff9d00;
+      --panel: rgba(255, 157, 0, .07);
+      --line: rgba(255, 157, 0, .38)
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background .4s, color .4s
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .05) 3px 4px);
+      z-index: 30
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 3px
+    }
+
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 5vw 10px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ac);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: auto
+    }
+
+    .lam {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ac);
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1
+    }
+
+    nav a.l {
+      text-decoration: none;
+      color: var(--mut);
+      font-weight: 600;
+      letter-spacing: .04em
+    }
+
+    nav a.l:hover {
+      color: var(--ac)
+    }
+
+    #tg {
+      background: none;
+      border: 2px solid var(--ac);
+      color: var(--ac);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer
+    }
+
+    @media(max-width:720px) {
+      nav a.l {
+        display: none
+      }
+    }
+
+    #hero {
+      min-height: 100svh;
+      padding: 84px 5vw 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 38%, var(--bg2), var(--bg) 70%)
+    }
+
+    .clock {
+      margin-top: 8px;
+      padding: 8px 26px 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)
+    }
+
+    .clock small {
+      display: block;
+      color: var(--mut);
+      font-size: .95rem;
+      letter-spacing: .12em
+    }
+
+    #ck {
+      display: block;
+      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ac);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .08em;
+      text-shadow: 0 0 18px color-mix(in srgb, var(--ac) 45%, transparent)
+    }
+
+    #dt {
+      display: block;
+      color: var(--mut);
+      text-transform: capitalize;
+      font-size: 1rem
+    }
+
+    #globe {
+      width: 100%;
+      height: min(52vh, 520px);
+      margin: 4px 0
+    }
+
+    #globe canvas {
+      display: block;
+      margin: auto
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7.5vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: .07em;
+      text-transform: uppercase
+    }
+
+    .sub {
+      margin: 10px 0 22px;
+      color: var(--mut);
+      max-width: 34em;
+      font-size: 1.15rem
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      margin: 4px 6px;
+      border: 2px solid var(--ac);
+      color: var(--ac);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: background .2s, color .2s
+    }
+
+    .btn:hover,
+    .btn.f {
+      background: var(--ac);
+      color: var(--bg)
+    }
+
+    .btn.f:hover {
+      background: transparent;
+      color: var(--ac)
+    }
+
+    section {
+      max-width: 1040px;
+      margin: auto;
+      padding: 84px 5vw
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--ac), transparent)
+    }
+
+    p {
+      max-width: 62ch;
+      margin: 0 0 14px
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px 40px
+    }
+
+    .sk b {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600
+    }
+
+    .sk b span {
+      color: var(--ac)
+    }
+
+    .bar {
+      height: 12px;
+      margin-top: 6px;
+      background: repeating-linear-gradient(90deg, var(--line) 0 7px, transparent 7px 10px)
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: var(--v);
+      background: repeating-linear-gradient(90deg, var(--ac) 0 7px, transparent 7px 10px)
+    }
+
+    .tl {
+      border-left: 2px solid var(--ac);
+      margin-left: 6px
+    }
+
+    .tl article {
+      position: relative;
+      padding: 0 0 30px 28px
+    }
+
+    .tl article::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      background: var(--bg);
+      border: 2px solid var(--ac);
+      transform: rotate(45deg)
+    }
+
+    .tl h3 {
+      margin: 0;
+      font-size: 1.4rem
+    }
+
+    .tl em {
+      font-style: normal;
+      color: var(--ac);
+      font-weight: 600
+    }
+
+    .tl ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--mut)
+    }
+
+    .pj {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .pj article {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6px 30px;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--line);
+      transition: background .25s, padding-left .25s
+    }
+
+    .pj article:hover {
+      background: var(--panel);
+      padding-left: 26px
+    }
+
+    .pj h3 {
+      margin: 0;
+      font-size: 1.55rem
+    }
+
+    .pj h3 small {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 0 8px;
+      border: 1px solid var(--ac);
+      color: var(--ac);
+      font-size: .8rem;
+      vertical-align: middle
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px
+    }
+
+    .tags span {
+      padding: 1px 10px;
+      border: 1px solid var(--line);
+      font-size: .95rem;
+      color: var(--mut)
+    }
+
+    .pj a {
+      color: var(--ac);
+      font-weight: 700
+    }
+
+    @media(max-width:720px) {
+      .pj article {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .cert {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--ac);
+      background: var(--panel)
+    }
+
+    .cert b {
+      font-size: 1.3rem
+    }
+
+    #contacto {
+      text-align: center
+    }
+
+    #contacto h2 {
+      justify-content: center
+    }
+
+    #contacto h2::after {
+      display: none
+    }
+
+    #contacto p {
+      margin-inline: auto
+    }
+
+    footer {
+      padding: 26px 5vw calc(26px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      color: var(--mut);
+      border-top: 1px solid var(--line);
+      font-size: .95rem
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a class="brand" href="#hero" aria-label="Inicio"><span class="lam">λ</span>Angelo Rojas</a>
+    <a class="l" href="#sobre">Sobre mí</a><a class="l" href="#habilidades">Habilidades</a><a class="l"
+      href="#trayectoria">Trayectoria</a><a class="l" href="#proyectos">Proyectos</a><a class="l"
+      href="#contacto">Contacto</a>
+    <button id="tg" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  </nav>
+
+  <header id="hero">
+    <div class="clock"><small>Hora actual · Lima, Perú (UTC−5)</small><span id="ck">--:--:--</span><span id="dt"></span>
+    </div>
+    <div id="globe" aria-label="Globo terráqueo 3D animado"></div>
+    <h1>Angelo Rojas Palacios</h1>
+    <p class="sub">Desarrollador web egresado del IESTP Antenor Orrego Espinoza. Creo páginas y sistemas con HTML,
+      JavaScript y PHP, apoyado en herramientas de IA.</p>
+    <div><a class="btn f" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+  </header>
+
+  <main>
+    <section id="sobre">
+      <h2>Sobre mí</h2>
+      <p>Soy egresado del Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza y vivo en Lima,
+        Perú. Me interesa construir sitios web que se vean bien y funcionen sin complicaciones, desde la estructura en
+        HTML hasta la lógica con JavaScript, PHP y bases de datos.</p>
+      <p>Uso la inteligencia artificial como herramienta de trabajo para prototipar más rápido, resolver dudas y probar
+        ideas, y sigo formándome con certificaciones de Google IA.</p>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="skills">
+        <div class="sk"><b>HTML <span>90%</span></b>
+          <div class="bar"><i style="--v:90%"></i></div>
+        </div>
+        <div class="sk"><b>JavaScript <span>75%</span></b>
+          <div class="bar"><i style="--v:75%"></i></div>
+        </div>
+        <div class="sk"><b>PHP <span>70%</span></b>
+          <div class="bar"><i style="--v:70%"></i></div>
+        </div>
+        <div class="sk"><b>Bases de datos (SQL) <span>70%</span></b>
+          <div class="bar"><i style="--v:70%"></i></div>
+        </div>
+        <div class="sk"><b>Diseño de páginas web <span>75%</span></b>
+          <div class="bar"><i style="--v:75%"></i></div>
+        </div>
+        <div class="sk"><b>IA aplicada al desarrollo <span>85%</span></b>
+          <div class="bar"><i style="--v:85%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria">
+      <h2>Trayectoria</h2>
+      <div class="tl">
+        <article>
+          <h3>Ayudante del área de computación</h3>
+          <em>I.E. 6091 César Vallejo</em>
+          <ul>
+            <li>Soporte técnico y mantenimiento de los equipos del aula de cómputo.</li>
+            <li>Apoyo a docentes y estudiantes en el uso de herramientas digitales.</li>
+            <li>Instalación y configuración de programas para las clases.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Egresado</h3>
+          <em>Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza</em>
+          <ul>
+            <li>Formación técnica profesional con enfoque en computación y desarrollo web.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Certificaciones de Google IA</h3>
+          <em>Programa del banco Santander · en curso</em>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="pj">
+        <article>
+          <div>
+            <h3>Sistema de inventario <small>Ejemplo</small></h3>
+          </div>
+          <div>
+            <p>Aplicación web para registrar productos, controlar el stock y consultar movimientos desde un panel de
+              administración.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
+            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
+                en GitHub</a></p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h3>Landing page Black Mesa <small>Ejemplo</small></h3>
+          </div>
+          <div>
+            <p>Página de presentación responsive con animaciones al hacer scroll y un diseño inspirado en videojuegos.
+            </p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>GSAP</span></div>
+            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
+                en GitHub</a></p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h3>Agenda escolar <small>Ejemplo</small></h3>
+          </div>
+          <div>
+            <p>Gestor de tareas y horarios para estudiantes, con cuentas de usuario y datos guardados en base de datos.
+            </p>
+            <div class="tags"><span>PHP</span><span>SQL</span><span>JavaScript</span></div>
+            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
+                en GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>¿Tienes una idea o un proyecto en mente? Escríbeme y lo conversamos.</p>
+      <div><a class="btn f" href="mailto:angelo.rojas.ci@iestpantenororrego.edu.pe">Enviar correo</a><a class="btn"
+          href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">GitHub</a></div>
+      <p style="margin-top:18px;color:var(--mut)">angelo.rojas.ci@iestpantenororrego.edu.pe</p>
+    </section>
+  </main>
+  <footer>© 2026 Angelo Rojas Palacios · Lima, Perú</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    var R = document.documentElement, recolor = function () { };
+    try { var sv = localStorage.getItem('th'); if (sv) R.dataset.theme = sv } catch (e) { }
+    document.getElementById('tg').onclick = function () {
+      var dark = R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+      var n = dark ? 'light' : 'dark'; R.dataset.theme = n;
+      try { localStorage.setItem('th', n) } catch (e) { }
+      recolor();
+    };
+
+    /* Reloj en vivo, hora de Lima */
+    var ck = document.getElementById('ck'), dt = document.getElementById('dt');
+    var tf = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    var df = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    function tick() { var d = new Date(); ck.textContent = tf.format(d); dt.textContent = df.format(d) }
+    tick(); setInterval(tick, 1000);
+
+    /* Globo 3D */
+    try {
+      var box = document.getElementById('globe');
+      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.z = 5.4;
+      var rd = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      rd.setPixelRatio(Math.min(devicePixelRatio, 2)); box.appendChild(rd.domElement);
+      var G = new THREE.Group(); scene.add(G);
+      var RAD = 1.6;
+      var mGrid = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: .2 });
+      G.add(new THREE.Mesh(new THREE.SphereGeometry(RAD, 28, 18), mGrid));
+      /* continentes procedurales: puntos sobre la esfera */
+      var P = [], N = 6000;
+      for (var i = 0; i < N; i++) {
+        var y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y), t = i * 2.399963, x = Math.cos(t) * rr, z = Math.sin(t) * rr;
+        var n = Math.sin(x * 2.1 + 1) + Math.sin(y * 2.7 + z * 1.3) + Math.sin(z * 3.1 - x * 1.7) * .8 + Math.sin(x * 5 + y * 4) * .35;
+        if (n > .5) P.push(x * RAD * 1.005, y * RAD * 1.005, z * RAD * 1.005);
+      }
+      var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      var mPts = new THREE.PointsMaterial({ size: .028, transparent: true, opacity: .95 });
+      G.add(new THREE.Points(pg, mPts));
+      /* marcador de Lima */
+      var lat = -12.05, lon = -77.04, ph = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
+      var v = new THREE.Vector3(-Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+      var mMark = new THREE.MeshBasicMaterial();
+      var mk = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 16), mMark); mk.position.copy(v).multiplyScalar(RAD); G.add(mk);
+      var mRing = new THREE.MeshBasicMaterial({ transparent: true, opacity: .8, side: THREE.DoubleSide });
+      var pulse = new THREE.Mesh(new THREE.RingGeometry(.07, .085, 32), mRing);
+      pulse.position.copy(mk.position); pulse.lookAt(mk.position.clone().multiplyScalar(2)); G.add(pulse);
+      var base = Math.atan2(-v.x, v.z); G.rotation.y = base;
+      /* anillo orbital */
+      var mOrb = new THREE.MeshBasicMaterial({ transparent: true, opacity: .55 });
+      var orb = new THREE.Mesh(new THREE.TorusGeometry(2.15, .006, 8, 160), mOrb); orb.rotation.x = 1.25; orb.rotation.y = .3; scene.add(orb);
+      var orb2 = new THREE.Mesh(new THREE.TorusGeometry(2.4, .004, 8, 160), mOrb); orb2.rotation.x = 1.7; orb2.rotation.y = -.5; scene.add(orb2);
+      scene.rotation.x = .22;
+
+      recolor = function () {
+        var c = new THREE.Color(getComputedStyle(R).getPropertyValue('--ac').trim() || '#ff9d00');
+        [mGrid, mPts, mMark, mRing, mOrb].forEach(function (m) { m.color.copy(c) });
+      };
+      recolor();
+
+      function size() { var w = box.clientWidth, h = box.clientHeight; rd.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix() }
+      size(); new ResizeObserver(size).observe(box);
+      var mx = 0; addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5 });
+      var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      (function loop(ms) {
+        var t = ms / 1000;
+        if (!calm) { G.rotation.y = base + Math.sin(t * .35) * .9 + mx * .5; orb.rotation.z = t * .25; orb2.rotation.z = -t * .18 }
+        var s = 1 + ((t * 1.2) % 1) * 1.8; pulse.scale.set(s, s, s); mRing.opacity = .8 * (1 - ((t * 1.2) % 1));
+        rd.render(scene, cam); requestAnimationFrame(loop);
+      })(0);
+    } catch (e) { console.error('WebGL no disponible', e) }
+
+    /* Animaciones GSAP: entrada de la portada y barras al hacer scroll */
+    if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.clock', { y: -30, opacity: 0, duration: .8 }).from('#globe', { scale: .6, opacity: 0, duration: 1.2 }, '-=.4')
+        .from('h1', { letterSpacing: '.5em', opacity: 0, duration: 1 }, '-=.7').from('.sub,#hero .btn', { y: 20, opacity: 0, stagger: .1, duration: .6 }, '-=.5');
+      gsap.utils.toArray('.bar i').forEach(function (b) { gsap.from(b, { width: 0, duration: 1.2, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 92%' } }) });
+      gsap.from('.tl article', { x: -24, opacity: 0, stagger: .2, duration: .7, scrollTrigger: { trigger: '.tl', start: 'top 85%' } });
+    }
+  </script>
+</body>
+
+</html>
