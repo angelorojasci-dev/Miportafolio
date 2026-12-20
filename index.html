@@ -4,104 +4,184 @@
 <head>
   <meta charset="utf-8">
   <title>Angelo Rojas Palacios · Portafolio</title>
-  <meta name="claude:search"
-    content="Portafolio web personal de Angelo Rojas Palacios, desarrollador web de Lima, Perú. Portada con un globo terráqueo 3D holográfico y la hora actual, más sobre mí, habilidades, experiencia, proyectos y contacto. Estética creativa inspirada en Half-Life (traje HEV, Black Mesa) con modo claro y oscuro.">
+  <meta name="description"
+    content="Portafolio web personal de Angelo Rojas Palacios, desarrollador web de Lima, Perú. Portada con globo terráqueo 3D holográfico, hora de Lima, habilidades, trayectoria, proyectos y contacto.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dfe3e0" id="theme-color-meta">
+
+  <!-- Open Graph / vistas previas al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Angelo Rojas Palacios · Portafolio">
+  <meta property="og:description"
+    content="Desarrollador web de Lima, Perú. HTML, JavaScript, PHP, SQL e IA aplicada al desarrollo.">
+  <meta property="og:url" content="https://angelorojasci-dev.github.io/Miportafolio/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Angelo Rojas Palacios · Portafolio">
+  <meta name="twitter:description"
+    content="Desarrollador web de Lima, Perú. HTML, JavaScript, PHP, SQL e IA aplicada al desarrollo.">
+
+  <!-- Favicon SVG con emblema λ -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23130e08' stroke='%23ff9d00' stroke-width='4'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='40' fill='%23ff9d00'%3E%CE%BB%3C/text%3E%3C/svg%3E">
+
+  <!-- Preconexión y tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Evita parpadeo de tema (FOUC) al cargar la página -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('th');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) { }
+    })();
+  </script>
+
   <style>
     :root {
+      color-scheme: light;
       --bg: #dfe3e0;
       --bg2: #d0d6d2;
       --fg: #1d2326;
       --mut: #4d5a5f;
-      --ac: #c85a00;
-      --panel: rgba(255, 255, 255, .5);
+      --ac: #983f00;
+      --ac-glow: rgba(152, 63, 0, .35);
+      --panel: rgba(255, 255, 255, .56);
       --line: rgba(29, 35, 38, .28);
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
+      --scan: rgba(0, 0, 0, .035);
     }
 
-    @media (prefers-color-scheme:dark) {
+    @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
+        color-scheme: dark;
         --bg: #130e08;
         --bg2: #1c150b;
         --fg: #f4e7cd;
         --mut: #b3a07a;
         --ac: #ff9d00;
+        --ac-glow: rgba(255, 157, 0, .45);
         --panel: rgba(255, 157, 0, .07);
-        --line: rgba(255, 157, 0, .38)
+        --line: rgba(255, 157, 0, .38);
+        --scan: rgba(0, 0, 0, .07);
       }
     }
 
     :root[data-theme="dark"] {
+      color-scheme: dark;
       --bg: #130e08;
       --bg2: #1c150b;
       --fg: #f4e7cd;
       --mut: #b3a07a;
       --ac: #ff9d00;
+      --ac-glow: rgba(255, 157, 0, .45);
       --panel: rgba(255, 157, 0, .07);
-      --line: rgba(255, 157, 0, .38)
+      --line: rgba(255, 157, 0, .38);
+      --scan: rgba(0, 0, 0, .07);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px)
-    }
-
-    * {
-      box-sizing: border-box
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 68px);
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--fg);
-      font: 500 18px/1.6 Rajdhani, "Segoe UI", system-ui, sans-serif;
-      overflow-x: hidden;
-      transition: background .4s, color .4s
+      font: 500 18px/1.6 "Rajdhani", "Segoe UI", system-ui, sans-serif;
+      overflow-x: clip;
+      transition: background .35s, color .35s;
     }
 
+    /* Efecto sutil de scanlines por debajo de la barra de navegación */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .05) 3px 4px);
-      z-index: 30
+      background: repeating-linear-gradient(0deg, transparent 0 3px, var(--scan) 3px 4px);
+      z-index: 15;
     }
 
     a {
-      color: inherit
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     :focus-visible {
       outline: 2px solid var(--ac);
-      outline-offset: 3px
+      outline-offset: 3px;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 50;
+      padding: 10px 18px;
+      background: var(--ac);
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .2s;
+    }
+
+    .skip-link:focus {
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+    }
+
+    /* Navegación */
     nav {
       position: fixed;
       inset: 0 0 auto;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       padding: calc(env(safe-area-inset-top, 0px) + 10px) 5vw 10px;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line)
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
       font-weight: 700;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--ac);
       text-decoration: none;
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-right: auto
+      margin-right: auto;
+      white-space: nowrap;
     }
 
     .lam {
@@ -111,136 +191,246 @@
       height: 34px;
       border: 2px solid var(--ac);
       border-radius: 50%;
-      font-size: 1.3rem;
-      line-height: 1
+      font-size: 1.25rem;
+      line-height: 1;
     }
 
-    nav a.l {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
       text-decoration: none;
       color: var(--mut);
       font-weight: 600;
-      letter-spacing: .04em
+      letter-spacing: .04em;
+      position: relative;
+      transition: color .2s;
     }
 
-    nav a.l:hover {
-      color: var(--ac)
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: var(--ac);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s;
     }
 
-    #tg {
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ac);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
       background: none;
       border: 2px solid var(--ac);
       color: var(--ac);
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer
+      font-size: 1.05rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .2s, color .2s;
     }
 
-    @media(max-width:720px) {
-      nav a.l {
-        display: none
+    .icon-btn:hover {
+      background: var(--ac);
+      color: var(--bg);
+    }
+
+    #menu-btn {
+      display: none;
+      border-radius: 6px;
+      font-size: 1.25rem;
+    }
+
+    @media (max-width: 760px) {
+      #menu-btn {
+        display: grid;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 56px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 5vw 16px;
+        background: color-mix(in srgb, var(--bg) 96%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.15rem;
+      }
+
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+
+      .nav-links a::after {
+        display: none;
       }
     }
 
+    /* Portada */
     #hero {
       min-height: 100svh;
-      padding: 84px 5vw 40px;
+      padding: calc(env(safe-area-inset-top, 0px) + 74px) 5vw 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      background: radial-gradient(ellipse at 50% 38%, var(--bg2), var(--bg) 70%)
+      background: radial-gradient(ellipse at 50% 42%, var(--bg2), var(--bg) 72%);
     }
 
     .clock {
-      margin-top: 8px;
-      padding: 8px 26px 10px;
+      padding: 6px 24px 8px;
       border: 1px solid var(--line);
       background: var(--panel);
-      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     }
 
     .clock small {
       display: block;
       color: var(--mut);
-      font-size: .95rem;
-      letter-spacing: .12em
+      font-size: .9rem;
+      letter-spacing: .12em;
     }
 
     #ck {
       display: block;
-      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-size: clamp(2rem, 7vw, 3.2rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.08;
       color: var(--ac);
       font-variant-numeric: tabular-nums;
       letter-spacing: .08em;
-      text-shadow: 0 0 18px color-mix(in srgb, var(--ac) 45%, transparent)
+      text-shadow: 0 0 18px var(--ac-glow);
     }
 
     #dt {
       display: block;
       color: var(--mut);
-      text-transform: capitalize;
-      font-size: 1rem
+      font-size: .98rem;
+    }
+
+    #dt::first-letter {
+      text-transform: uppercase;
     }
 
     #globe {
+      position: relative;
       width: 100%;
-      height: min(52vh, 520px);
-      margin: 4px 0
+      max-width: 720px;
+      height: clamp(230px, 42vh, 430px);
+      margin: 4px 0;
+      display: grid;
+      place-items: center;
     }
 
     #globe canvas {
       display: block;
-      margin: auto
+      margin: auto;
+    }
+
+    .globe-fallback {
+      width: min(72vw, 290px);
+      height: auto;
+      color: var(--ac);
+      opacity: .85;
+    }
+
+    .globe-fallback[hidden] {
+      display: none;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.2rem, 7.5vw, 4.6rem);
-      line-height: 1;
+      font-size: clamp(2rem, 6.8vw, 4.3rem);
+      line-height: 1.02;
       letter-spacing: .07em;
-      text-transform: uppercase
+      text-transform: uppercase;
     }
 
     .sub {
-      margin: 10px 0 22px;
+      margin: 10px 0 20px;
       color: var(--mut);
-      max-width: 34em;
-      font-size: 1.15rem
+      max-width: 36em;
+      font-size: 1.12rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 12px;
     }
 
     .btn {
       display: inline-block;
       padding: 10px 24px;
-      margin: 4px 6px;
       border: 2px solid var(--ac);
+      background: transparent;
       color: var(--ac);
       text-decoration: none;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
+      cursor: pointer;
       clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      transition: background .2s, color .2s
+      transition: background .2s, color .2s;
     }
 
     .btn:hover,
     .btn.f {
       background: var(--ac);
-      color: var(--bg)
+      color: var(--bg);
     }
 
     .btn.f:hover {
       background: transparent;
-      color: var(--ac)
+      color: var(--ac);
     }
 
+    /* Secciones */
     section {
       max-width: 1040px;
       margin: auto;
-      padding: 84px 5vw
+      padding: 80px 5vw;
     }
 
     h2 {
@@ -250,58 +440,145 @@
       letter-spacing: .08em;
       display: flex;
       align-items: center;
-      gap: 14px
+      gap: 14px;
     }
 
     h2::after {
       content: "";
       flex: 1;
       height: 2px;
-      background: linear-gradient(90deg, var(--ac), transparent)
+      background: linear-gradient(90deg, var(--ac), transparent);
     }
 
     p {
       max-width: 62ch;
-      margin: 0 0 14px
+      margin: 0 0 14px;
     }
 
+    /* Sobre mí / Ficha de presentación */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 280px);
+      gap: 32px 48px;
+      align-items: center;
+    }
+
+    .profile-wrap {
+      justify-self: center;
+      width: min(100%, 280px);
+      filter: drop-shadow(0 0 18px var(--ac-glow));
+    }
+
+    .profile-card {
+      margin: 0;
+      padding: 2px;
+      background: linear-gradient(145deg, var(--ac), var(--line) 65%, var(--ac));
+      clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    }
+
+    .profile-inner {
+      background: var(--bg2);
+      clip-path: polygon(17px 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%, 0 17px);
+      overflow: hidden;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+      object-position: 50% 20%;
+      filter: contrast(1.03) saturate(0.94);
+      transition: transform .4s ease;
+    }
+
+    @media (hover: hover) {
+      .profile-card:hover .profile-photo {
+        transform: scale(1.03);
+      }
+    }
+
+    .profile-card figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      font-size: .92rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .profile-card figcaption strong {
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .profile-card figcaption span {
+      color: var(--ac);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .profile-wrap {
+        order: -1;
+        width: min(100%, 250px);
+      }
+    }
+
+    /* Habilidades */
     .skills {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px 40px
+      gap: 22px 40px;
     }
 
-    .sk b {
+    .sk-head {
       display: flex;
       justify-content: space-between;
-      font-weight: 600
+      font-weight: 600;
     }
 
-    .sk b span {
-      color: var(--ac)
+    .sk-head span {
+      color: var(--ac);
+      font-weight: 700;
     }
 
     .bar {
       height: 12px;
       margin-top: 6px;
-      background: repeating-linear-gradient(90deg, var(--line) 0 7px, transparent 7px 10px)
+      background: repeating-linear-gradient(90deg, var(--line) 0 7px, transparent 7px 10px);
     }
 
     .bar i {
       display: block;
       height: 100%;
       width: var(--v);
-      background: repeating-linear-gradient(90deg, var(--ac) 0 7px, transparent 7px 10px)
+      background: repeating-linear-gradient(90deg, var(--ac) 0 7px, transparent 7px 10px);
     }
 
+    /* Trayectoria */
     .tl {
       border-left: 2px solid var(--ac);
-      margin-left: 6px
+      margin-left: 6px;
     }
 
     .tl article {
       position: relative;
-      padding: 0 0 30px 28px
+      padding: 0 0 30px 28px;
+    }
+
+    .tl article:last-child {
+      padding-bottom: 4px;
     }
 
     .tl article::before {
@@ -313,49 +590,51 @@
       height: 14px;
       background: var(--bg);
       border: 2px solid var(--ac);
-      transform: rotate(45deg)
+      transform: rotate(45deg);
     }
 
     .tl h3 {
       margin: 0;
-      font-size: 1.4rem
+      font-size: 1.4rem;
     }
 
     .tl em {
       font-style: normal;
       color: var(--ac);
-      font-weight: 600
+      font-weight: 600;
     }
 
     .tl ul {
       margin: 8px 0 0;
       padding-left: 18px;
-      color: var(--mut)
+      color: var(--mut);
     }
 
+    /* Proyectos */
     .pj {
       display: grid;
-      gap: 0;
-      border-top: 1px solid var(--line)
+      border-top: 1px solid var(--line);
     }
 
     .pj article {
       display: grid;
       grid-template-columns: 1fr 1.6fr;
-      gap: 6px 30px;
+      gap: 8px 30px;
       padding: 24px 16px;
       border-bottom: 1px solid var(--line);
-      transition: background .25s, padding-left .25s
+      transition: background .25s, transform .25s;
     }
 
-    .pj article:hover {
-      background: var(--panel);
-      padding-left: 26px
+    @media (hover: hover) {
+      .pj article:hover {
+        background: var(--panel);
+        transform: translateX(8px);
+      }
     }
 
     .pj h3 {
       margin: 0;
-      font-size: 1.55rem
+      font-size: 1.55rem;
     }
 
     .pj h3 small {
@@ -364,63 +643,72 @@
       padding: 0 8px;
       border: 1px solid var(--ac);
       color: var(--ac);
-      font-size: .8rem;
-      vertical-align: middle
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      vertical-align: middle;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 10px
+      margin-top: 10px;
     }
 
     .tags span {
       padding: 1px 10px;
       border: 1px solid var(--line);
       font-size: .95rem;
-      color: var(--mut)
+      color: var(--mut);
+    }
+
+    .pj-link {
+      margin: 12px 0 0;
     }
 
     .pj a {
       color: var(--ac);
-      font-weight: 700
+      font-weight: 700;
     }
 
-    @media(max-width:720px) {
+    @media (max-width: 720px) {
       .pj article {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        padding: 20px 8px;
       }
     }
 
-    .cert {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      padding: 18px 22px;
-      border: 1px solid var(--line);
-      border-left: 5px solid var(--ac);
-      background: var(--panel)
-    }
-
-    .cert b {
-      font-size: 1.3rem
-    }
-
+    /* Contacto */
     #contacto {
-      text-align: center
+      text-align: center;
     }
 
     #contacto h2 {
-      justify-content: center
+      justify-content: center;
     }
 
     #contacto h2::after {
-      display: none
+      display: none;
     }
 
     #contacto p {
-      margin-inline: auto
+      margin-inline: auto;
+    }
+
+    .contact-email {
+      margin-top: 20px;
+      color: var(--mut);
+      word-break: break-all;
+    }
+
+    #copy-status {
+      min-height: 1.4em;
+      margin-top: 6px;
+      color: var(--ac);
+      font-weight: 700;
+      font-size: .98rem;
     }
 
     footer {
@@ -428,70 +716,133 @@
       text-align: center;
       color: var(--mut);
       border-top: 1px solid var(--line);
-      font-size: .95rem
+      font-size: .95rem;
     }
 
-    @media(prefers-reduced-motion:reduce) {
+    @media (prefers-reduced-motion: reduce) {
       html {
-        scroll-behavior: auto
+        scroll-behavior: auto;
       }
 
       * {
-        transition: none !important
+        transition: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <nav>
-    <a class="brand" href="#hero" aria-label="Inicio"><span class="lam">λ</span>Angelo Rojas</a>
-    <a class="l" href="#sobre">Sobre mí</a><a class="l" href="#habilidades">Habilidades</a><a class="l"
-      href="#trayectoria">Trayectoria</a><a class="l" href="#proyectos">Proyectos</a><a class="l"
-      href="#contacto">Contacto</a>
-    <button id="tg" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <nav aria-label="Navegación principal">
+    <a class="brand" href="#hero" aria-label="Inicio · Angelo Rojas">
+      <span class="lam" aria-hidden="true">λ</span>Angelo Rojas
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#sobre">Sobre mí</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="tg" aria-label="Cambiar entre tema claro y oscuro"
+        aria-pressed="false" title="Cambiar tema">◐</button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Abrir menú de navegación"
+        aria-expanded="false" aria-controls="nav-links" title="Menú">☰</button>
+    </div>
   </nav>
 
   <header id="hero">
-    <div class="clock"><small>Hora actual · Lima, Perú (UTC−5)</small><span id="ck">--:--:--</span><span id="dt"></span>
+    <div class="clock" aria-live="off">
+      <small>Hora actual · Lima, Perú (UTC−5)</small>
+      <span id="ck">--:--:--</span>
+      <span id="dt"></span>
     </div>
-    <div id="globe" aria-label="Globo terráqueo 3D animado"></div>
+
+    <div id="globe" role="img" aria-label="Globo terráqueo 3D holográfico con marcador en Lima, Perú">
+      <svg class="globe-fallback" id="globe-fallback" viewBox="0 0 240 240" fill="none" aria-hidden="true" hidden>
+        <circle cx="120" cy="120" r="82" stroke="currentColor" stroke-width="1.5" opacity=".45" />
+        <ellipse cx="120" cy="120" rx="40" ry="82" stroke="currentColor" stroke-width="1.2" opacity=".35" />
+        <ellipse cx="120" cy="120" rx="82" ry="30" stroke="currentColor" stroke-width="1.2" opacity=".35" />
+        <ellipse cx="120" cy="120" rx="108" ry="26" transform="rotate(-18 120 120)" stroke="currentColor"
+          stroke-width="1.5" opacity=".7" />
+        <ellipse cx="120" cy="120" rx="116" ry="18" transform="rotate(22 120 120)" stroke="currentColor"
+          stroke-width="1" opacity=".5" />
+        <circle cx="102" cy="138" r="5" fill="currentColor" />
+        <circle cx="102" cy="138" r="11" stroke="currentColor" stroke-width="1.2" opacity=".6" />
+      </svg>
+    </div>
+
     <h1>Angelo Rojas Palacios</h1>
     <p class="sub">Desarrollador web egresado del IESTP Antenor Orrego Espinoza. Creo páginas y sistemas con HTML,
       JavaScript y PHP, apoyado en herramientas de IA.</p>
-    <div><a class="btn f" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+    <div class="cta-row">
+      <a class="btn f" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#contacto">Contactar</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="sobre">
       <h2>Sobre mí</h2>
-      <p>Soy egresado del Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza y vivo en Lima,
-        Perú. Me interesa construir sitios web que se vean bien y funcionen sin complicaciones, desde la estructura en
-        HTML hasta la lógica con JavaScript, PHP y bases de datos.</p>
-      <p>Uso la inteligencia artificial como herramienta de trabajo para prototipar más rápido, resolver dudas y probar
-        ideas, y sigo formándome con certificaciones de Google IA.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Soy egresado del Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza y vivo en
+            Lima, Perú. Me interesa construir sitios web que se vean bien y funcionen sin complicaciones, desde la
+            estructura en HTML hasta la lógica con JavaScript, PHP y bases de datos.</p>
+          <p>Uso la inteligencia artificial como herramienta de trabajo para prototipar más rápido, resolver dudas y
+            probar ideas, y sigo formándome con certificaciones de Google IA.</p>
+        </div>
+        <div class="profile-wrap">
+          <figure class="profile-card">
+            <div class="profile-inner">
+              <img class="profile-photo" src="img/angelo-rojas.jpg" width="941" height="1672" loading="lazy"
+                decoding="async" alt="Retrato de Angelo Rojas Palacios, desarrollador web">
+              <figcaption>
+                <strong>Angelo Rojas</strong>
+                <span>Lima · PE</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section id="habilidades">
       <h2>Habilidades</h2>
       <div class="skills">
-        <div class="sk"><b>HTML <span>90%</span></b>
-          <div class="bar"><i style="--v:90%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>HTML</strong><span aria-hidden="true">90%</span></div>
+          <div class="bar" role="progressbar" aria-label="HTML" aria-valuenow="90" aria-valuemin="0"
+            aria-valuemax="100"><i style="--v:90%"></i></div>
         </div>
-        <div class="sk"><b>JavaScript <span>75%</span></b>
-          <div class="bar"><i style="--v:75%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>JavaScript</strong><span aria-hidden="true">75%</span></div>
+          <div class="bar" role="progressbar" aria-label="JavaScript" aria-valuenow="75" aria-valuemin="0"
+            aria-valuemax="100"><i style="--v:75%"></i></div>
         </div>
-        <div class="sk"><b>PHP <span>70%</span></b>
-          <div class="bar"><i style="--v:70%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>PHP</strong><span aria-hidden="true">70%</span></div>
+          <div class="bar" role="progressbar" aria-label="PHP" aria-valuenow="70" aria-valuemin="0"
+            aria-valuemax="100"><i style="--v:70%"></i></div>
         </div>
-        <div class="sk"><b>Bases de datos (SQL) <span>70%</span></b>
-          <div class="bar"><i style="--v:70%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>Bases de datos (SQL)</strong><span aria-hidden="true">70%</span></div>
+          <div class="bar" role="progressbar" aria-label="Bases de datos (SQL)" aria-valuenow="70" aria-valuemin="0"
+            aria-valuemax="100"><i style="--v:70%"></i></div>
         </div>
-        <div class="sk"><b>Diseño de páginas web <span>75%</span></b>
-          <div class="bar"><i style="--v:75%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>Diseño de páginas web</strong><span aria-hidden="true">75%</span></div>
+          <div class="bar" role="progressbar" aria-label="Diseño de páginas web" aria-valuenow="75" aria-valuemin="0"
+            aria-valuemax="100"><i style="--v:75%"></i></div>
         </div>
-        <div class="sk"><b>IA aplicada al desarrollo <span>85%</span></b>
-          <div class="bar"><i style="--v:85%"></i></div>
+        <div class="sk">
+          <div class="sk-head"><strong>IA aplicada al desarrollo</strong><span aria-hidden="true">85%</span></div>
+          <div class="bar" role="progressbar" aria-label="IA aplicada al desarrollo" aria-valuenow="85"
+            aria-valuemin="0" aria-valuemax="100"><i style="--v:85%"></i></div>
         </div>
       </div>
     </section>
@@ -533,8 +884,8 @@
             <p>Aplicación web para registrar productos, controlar el stock y consultar movimientos desde un panel de
               administración.</p>
             <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
-            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
-                en GitHub</a></p>
+            <p class="pj-link"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener noreferrer"
+                aria-label="Ver Sistema de inventario en GitHub (se abre en una nueva pestaña)">Ver en GitHub ↗</a></p>
           </div>
         </article>
         <article>
@@ -545,8 +896,9 @@
             <p>Página de presentación responsive con animaciones al hacer scroll y un diseño inspirado en videojuegos.
             </p>
             <div class="tags"><span>HTML</span><span>CSS</span><span>GSAP</span></div>
-            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
-                en GitHub</a></p>
+            <p class="pj-link"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener noreferrer"
+                aria-label="Ver Landing page Black Mesa en GitHub (se abre en una nueva pestaña)">Ver en GitHub ↗</a>
+            </p>
           </div>
         </article>
         <article>
@@ -557,8 +909,8 @@
             <p>Gestor de tareas y horarios para estudiantes, con cuentas de usuario y datos guardados en base de datos.
             </p>
             <div class="tags"><span>PHP</span><span>SQL</span><span>JavaScript</span></div>
-            <p style="margin-top:10px"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">Ver
-                en GitHub</a></p>
+            <p class="pj-link"><a href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener noreferrer"
+                aria-label="Ver Agenda escolar en GitHub (se abre en una nueva pestaña)">Ver en GitHub ↗</a></p>
           </div>
         </article>
       </div>
@@ -567,96 +919,469 @@
     <section id="contacto">
       <h2>Contacto</h2>
       <p>¿Tienes una idea o un proyecto en mente? Escríbeme y lo conversamos.</p>
-      <div><a class="btn f" href="mailto:angelo.rojas.ci@iestpantenororrego.edu.pe">Enviar correo</a><a class="btn"
-          href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener">GitHub</a></div>
-      <p style="margin-top:18px;color:var(--mut)">angelo.rojas.ci@iestpantenororrego.edu.pe</p>
+      <div class="cta-row">
+        <a class="btn f" href="mailto:angelo.rojas.ci@iestpantenororrego.edu.pe">Enviar correo</a>
+        <button type="button" class="btn" id="copy-email"
+          data-email="angelo.rojas.ci@iestpantenororrego.edu.pe">Copiar correo</button>
+        <a class="btn" href="https://github.com/angelorojasci-dev" target="_blank" rel="noopener noreferrer"
+          aria-label="Visitar perfil de GitHub (se abre en una nueva pestaña)">GitHub ↗</a>
+      </div>
+      <p class="contact-email">angelo.rojas.ci@iestpantenororrego.edu.pe</p>
+      <p id="copy-status" role="status" aria-live="polite"></p>
     </section>
   </main>
-  <footer>© 2026 Angelo Rojas Palacios · Lima, Perú</footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <footer>© <span id="year">2026</span> Angelo Rojas Palacios · Lima, Perú</footer>
+
+  <script defer crossorigin="anonymous"
+    src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer crossorigin="anonymous"
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <script>
-    var R = document.documentElement, recolor = function () { };
-    try { var sv = localStorage.getItem('th'); if (sv) R.dataset.theme = sv } catch (e) { }
-    document.getElementById('tg').onclick = function () {
-      var dark = R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-      var n = dark ? 'light' : 'dark'; R.dataset.theme = n;
-      try { localStorage.setItem('th', n) } catch (e) { }
-      recolor();
-    };
+    window.addEventListener('DOMContentLoaded', function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('tg');
+      const themeColorMeta = document.getElementById('theme-color-meta');
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+      const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let recolorGlobe = function () { };
 
-    /* Reloj en vivo, hora de Lima */
-    var ck = document.getElementById('ck'), dt = document.getElementById('dt');
-    var tf = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
-    var df = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    function tick() { var d = new Date(); ck.textContent = tf.format(d); dt.textContent = df.format(d) }
-    tick(); setInterval(tick, 1000);
+      /* Año actual en footer */
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    /* Globo 3D */
-    try {
-      var box = document.getElementById('globe');
-      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.z = 5.4;
-      var rd = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      rd.setPixelRatio(Math.min(devicePixelRatio, 2)); box.appendChild(rd.domElement);
-      var G = new THREE.Group(); scene.add(G);
-      var RAD = 1.6;
-      var mGrid = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: .2 });
-      G.add(new THREE.Mesh(new THREE.SphereGeometry(RAD, 28, 18), mGrid));
-      /* continentes procedurales: puntos sobre la esfera */
-      var P = [], N = 6000;
-      for (var i = 0; i < N; i++) {
-        var y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y), t = i * 2.399963, x = Math.cos(t) * rr, z = Math.sin(t) * rr;
-        var n = Math.sin(x * 2.1 + 1) + Math.sin(y * 2.7 + z * 1.3) + Math.sin(z * 3.1 - x * 1.7) * .8 + Math.sin(x * 5 + y * 4) * .35;
-        if (n > .5) P.push(x * RAD * 1.005, y * RAD * 1.005, z * RAD * 1.005);
+      /* Tema claro / oscuro */
+      function isDarkTheme() {
+        return root.dataset.theme ? root.dataset.theme === 'dark' : darkMedia.matches;
       }
-      var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-      var mPts = new THREE.PointsMaterial({ size: .028, transparent: true, opacity: .95 });
-      G.add(new THREE.Points(pg, mPts));
-      /* marcador de Lima */
-      var lat = -12.05, lon = -77.04, ph = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
-      var v = new THREE.Vector3(-Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
-      var mMark = new THREE.MeshBasicMaterial();
-      var mk = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 16), mMark); mk.position.copy(v).multiplyScalar(RAD); G.add(mk);
-      var mRing = new THREE.MeshBasicMaterial({ transparent: true, opacity: .8, side: THREE.DoubleSide });
-      var pulse = new THREE.Mesh(new THREE.RingGeometry(.07, .085, 32), mRing);
-      pulse.position.copy(mk.position); pulse.lookAt(mk.position.clone().multiplyScalar(2)); G.add(pulse);
-      var base = Math.atan2(-v.x, v.z); G.rotation.y = base;
-      /* anillo orbital */
-      var mOrb = new THREE.MeshBasicMaterial({ transparent: true, opacity: .55 });
-      var orb = new THREE.Mesh(new THREE.TorusGeometry(2.15, .006, 8, 160), mOrb); orb.rotation.x = 1.25; orb.rotation.y = .3; scene.add(orb);
-      var orb2 = new THREE.Mesh(new THREE.TorusGeometry(2.4, .004, 8, 160), mOrb); orb2.rotation.x = 1.7; orb2.rotation.y = -.5; scene.add(orb2);
-      scene.rotation.x = .22;
 
-      recolor = function () {
-        var c = new THREE.Color(getComputedStyle(R).getPropertyValue('--ac').trim() || '#ff9d00');
-        [mGrid, mPts, mMark, mRing, mOrb].forEach(function (m) { m.color.copy(c) });
-      };
-      recolor();
+      function syncThemeUI() {
+        const dark = isDarkTheme();
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeToggle.textContent = dark ? '☀' : '☾';
+        themeToggle.title = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+        themeToggle.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+        if (themeColorMeta) themeColorMeta.setAttribute('content', dark ? '#130e08' : '#dfe3e0');
+        recolorGlobe();
+      }
 
-      function size() { var w = box.clientWidth, h = box.clientHeight; rd.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix() }
-      size(); new ResizeObserver(size).observe(box);
-      var mx = 0; addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5 });
-      var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      (function loop(ms) {
-        var t = ms / 1000;
-        if (!calm) { G.rotation.y = base + Math.sin(t * .35) * .9 + mx * .5; orb.rotation.z = t * .25; orb2.rotation.z = -t * .18 }
-        var s = 1 + ((t * 1.2) % 1) * 1.8; pulse.scale.set(s, s, s); mRing.opacity = .8 * (1 - ((t * 1.2) % 1));
-        rd.render(scene, cam); requestAnimationFrame(loop);
-      })(0);
-    } catch (e) { console.error('WebGL no disponible', e) }
+      themeToggle.addEventListener('click', function () {
+        const nextTheme = isDarkTheme() ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem('th', nextTheme);
+        } catch (e) { }
+        syncThemeUI();
+      });
 
-    /* Animaciones GSAP: entrada de la portada y barras al hacer scroll */
-    if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-      gsap.registerPlugin(ScrollTrigger);
-      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.clock', { y: -30, opacity: 0, duration: .8 }).from('#globe', { scale: .6, opacity: 0, duration: 1.2 }, '-=.4')
-        .from('h1', { letterSpacing: '.5em', opacity: 0, duration: 1 }, '-=.7').from('.sub,#hero .btn', { y: 20, opacity: 0, stagger: .1, duration: .6 }, '-=.5');
-      gsap.utils.toArray('.bar i').forEach(function (b) { gsap.from(b, { width: 0, duration: 1.2, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 92%' } }) });
-      gsap.from('.tl article', { x: -24, opacity: 0, stagger: .2, duration: .7, scrollTrigger: { trigger: '.tl', start: 'top 85%' } });
-    }
+      if (darkMedia.addEventListener) {
+        darkMedia.addEventListener('change', function () {
+          if (!root.dataset.theme) syncThemeUI();
+        });
+      }
+
+      syncThemeUI();
+
+      /* Menú móvil */
+      const menuBtn = document.getElementById('menu-btn');
+      const navLinks = document.getElementById('nav-links');
+
+      function setMenuOpen(open) {
+        navLinks.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        menuBtn.textContent = open ? '✕' : '☰';
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(!navLinks.classList.contains('open'));
+      });
+
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+          setMenuOpen(false);
+          menuBtn.focus();
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        if (navLinks.classList.contains('open') && !event.target.closest('nav')) {
+          setMenuOpen(false);
+        }
+      });
+
+      /* Resaltado de sección activa (Scroll Spy) */
+      const sectionLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+      const sections = sectionLinks
+        .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            sectionLinks.forEach(function (link) {
+              const active = link.getAttribute('href') === id;
+              link.classList.toggle('active', active);
+              if (active) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+        sections.forEach(function (section) { spy.observe(section); });
+      }
+
+      /* Copiar correo al portapapeles */
+      const copyBtn = document.getElementById('copy-email');
+      const copyStatus = document.getElementById('copy-status');
+      let copyTimer = null;
+
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.dataset.email || '';
+
+          function notifyCopied(ok) {
+            clearTimeout(copyTimer);
+            if (ok) {
+              copyStatus.textContent = 'Correo copiado al portapapeles.';
+              copyBtn.textContent = '¡Copiado!';
+            } else {
+              copyStatus.textContent = 'No se pudo copiar automáticamente. Selecciónalo abajo.';
+            }
+            copyTimer = setTimeout(function () {
+              copyStatus.textContent = '';
+              copyBtn.textContent = 'Copiar correo';
+            }, 3000);
+          }
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(
+              function () { notifyCopied(true); },
+              function () { notifyCopied(false); }
+            );
+          } else {
+            try {
+              const temp = document.createElement('textarea');
+              temp.value = email;
+              temp.setAttribute('readonly', '');
+              temp.style.position = 'fixed';
+              temp.style.opacity = '0';
+              document.body.appendChild(temp);
+              temp.select();
+              const ok = document.execCommand('copy');
+              document.body.removeChild(temp);
+              notifyCopied(ok);
+            } catch (e) {
+              notifyCopied(false);
+            }
+          }
+        });
+      }
+
+      /* Reloj en vivo · hora de Lima */
+      const clockEl = document.getElementById('ck');
+      const dateEl = document.getElementById('dt');
+      const timeFormatter = new Intl.DateTimeFormat('es-PE', {
+        timeZone: 'America/Lima',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+      });
+      const dateFormatter = new Intl.DateTimeFormat('es-PE', {
+        timeZone: 'America/Lima',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      let clockTimer = null;
+
+      function updateClock() {
+        const now = new Date();
+        clockEl.textContent = timeFormatter.format(now);
+        dateEl.textContent = dateFormatter.format(now);
+      }
+
+      function startClock() {
+        updateClock();
+        if (!clockTimer) clockTimer = setInterval(updateClock, 1000);
+      }
+
+      function stopClock() {
+        if (clockTimer) {
+          clearInterval(clockTimer);
+          clockTimer = null;
+        }
+      }
+
+      startClock();
+
+      /* Globo 3D con Three.js y fallback SVG */
+      const globeContainer = document.getElementById('globe');
+      const globeFallback = document.getElementById('globe-fallback');
+      const heroEl = document.getElementById('hero');
+      let globeVisible = true;
+      let tabVisible = !document.hidden;
+
+      function showGlobeFallback() {
+        if (globeFallback) globeFallback.hidden = false;
+      }
+
+      try {
+        if (!window.THREE) throw new Error('Three.js no cargado');
+
+        const scene = new THREE.Scene();
+        const fov = 40;
+        const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        globeContainer.appendChild(renderer.domElement);
+
+        renderer.domElement.addEventListener('webglcontextlost', function (event) {
+          event.preventDefault();
+          showGlobeFallback();
+        });
+
+        const globeGroup = new THREE.Group();
+        scene.add(globeGroup);
+
+        const radius = 1.55;
+        const gridMaterial = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.22 });
+        globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(radius, 28, 18), gridMaterial));
+
+        /* Continentes procedurales: puntos sobre la esfera */
+        const positions = [];
+        const pointCount = 6000;
+        for (let i = 0; i < pointCount; i++) {
+          const y = 1 - (2 * (i + 0.5)) / pointCount;
+          const r = Math.sqrt(1 - y * y);
+          const theta = i * 2.399963;
+          const x = Math.cos(theta) * r;
+          const z = Math.sin(theta) * r;
+          const noise = Math.sin(x * 2.1 + 1)
+            + Math.sin(y * 2.7 + z * 1.3)
+            + Math.sin(z * 3.1 - x * 1.7) * 0.8
+            + Math.sin(x * 5 + y * 4) * 0.35;
+          if (noise > 0.5) {
+            positions.push(x * radius * 1.005, y * radius * 1.005, z * radius * 1.005);
+          }
+        }
+        const pointsGeo = new THREE.BufferGeometry();
+        pointsGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        const pointsMaterial = new THREE.PointsMaterial({ size: 0.028, transparent: true, opacity: 0.95 });
+        globeGroup.add(new THREE.Points(pointsGeo, pointsMaterial));
+
+        /* Marcador de Lima */
+        const lat = -12.05;
+        const lon = -77.04;
+        const phi = ((90 - lat) * Math.PI) / 180;
+        const thetaLima = ((lon + 180) * Math.PI) / 180;
+        const limaDir = new THREE.Vector3(
+          -Math.sin(phi) * Math.cos(thetaLima),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(thetaLima)
+        );
+        const markerMaterial = new THREE.MeshBasicMaterial();
+        const marker = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), markerMaterial);
+        marker.position.copy(limaDir).multiplyScalar(radius);
+        globeGroup.add(marker);
+
+        const ringMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+        const pulseRing = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.085, 32), ringMaterial);
+        pulseRing.position.copy(marker.position);
+        pulseRing.lookAt(marker.position.clone().multiplyScalar(2));
+        globeGroup.add(pulseRing);
+
+        const baseRotationY = Math.atan2(-limaDir.x, limaDir.z);
+        globeGroup.rotation.y = baseRotationY;
+
+        /* Anillos orbitales */
+        const orbitMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55 });
+        const orbit1 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.006, 8, 160), orbitMaterial);
+        orbit1.rotation.x = 1.25;
+        orbit1.rotation.y = 0.3;
+        scene.add(orbit1);
+
+        const orbit2 = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.004, 8, 160), orbitMaterial);
+        orbit2.rotation.x = 1.7;
+        orbit2.rotation.y = -0.5;
+        scene.add(orbit2);
+
+        scene.rotation.x = 0.22;
+
+        recolorGlobe = function () {
+          const accent = getComputedStyle(root).getPropertyValue('--ac').trim() || '#ff9d00';
+          const color = new THREE.Color(accent);
+          [gridMaterial, pointsMaterial, markerMaterial, ringMaterial, orbitMaterial].forEach(function (mat) {
+            mat.color.copy(color);
+          });
+          renderer.render(scene, camera);
+        };
+        recolorGlobe();
+
+        /* Ajuste de cámara dinámico para evitar recortes en móvil/desktop */
+        function resizeGlobe() {
+          const width = globeContainer.clientWidth;
+          const height = globeContainer.clientHeight;
+          if (!width || !height) return;
+
+          const aspect = width / height;
+          const halfFovRad = ((fov * Math.PI) / 180) / 2;
+          const tanHalfFov = Math.tan(halfFovRad);
+          const fitRadius = 2.55; /* Incluye anillo exterior + margen */
+          const distVertical = fitRadius / tanHalfFov;
+          const distHorizontal = fitRadius / (tanHalfFov * aspect);
+
+          camera.aspect = aspect;
+          camera.position.z = Math.max(5.2, distVertical * 0.72, distHorizontal);
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height);
+          renderer.render(scene, camera);
+        }
+
+        resizeGlobe();
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(resizeGlobe).observe(globeContainer);
+        } else {
+          window.addEventListener('resize', resizeGlobe);
+        }
+
+        let pointerX = 0;
+        window.addEventListener('pointermove', function (event) {
+          pointerX = event.clientX / window.innerWidth - 0.5;
+        }, { passive: true });
+
+        let rafId = null;
+
+        function renderFrame(ms) {
+          rafId = null;
+          if (!globeVisible || !tabVisible) return;
+
+          const t = ms / 1000;
+          if (!reducedMotionMedia.matches) {
+            globeGroup.rotation.y = baseRotationY + Math.sin(t * 0.35) * 0.85 + pointerX * 0.45;
+            orbit1.rotation.z = t * 0.25;
+            orbit2.rotation.z = -t * 0.18;
+            const scale = 1 + ((t * 1.2) % 1) * 1.8;
+            pulseRing.scale.set(scale, scale, scale);
+            ringMaterial.opacity = 0.8 * (1 - ((t * 1.2) % 1));
+            renderer.render(scene, camera);
+            rafId = requestAnimationFrame(renderFrame);
+          } else {
+            pulseRing.scale.set(1.3, 1.3, 1.3);
+            ringMaterial.opacity = 0.65;
+            renderer.render(scene, camera);
+          }
+        }
+
+        function startLoop() {
+          if (rafId === null && globeVisible && tabVisible) {
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        if ('IntersectionObserver' in window && heroEl) {
+          const heroObserver = new IntersectionObserver(function (entries) {
+            globeVisible = entries[0].isIntersecting;
+            if (globeVisible) startLoop();
+            else stopLoop();
+          }, { threshold: 0.05 });
+          heroObserver.observe(heroEl);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          tabVisible = !document.hidden;
+          if (tabVisible) {
+            startClock();
+            startLoop();
+          } else {
+            stopClock();
+            stopLoop();
+          }
+        });
+
+        if (reducedMotionMedia.addEventListener) {
+          reducedMotionMedia.addEventListener('change', function () {
+            stopLoop();
+            startLoop();
+          });
+        }
+
+        startLoop();
+      } catch (e) {
+        console.warn('Globo 3D no disponible, usando vista alternativa.', e);
+        showGlobeFallback();
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopClock();
+          else startClock();
+        });
+      }
+
+      /* Animaciones GSAP */
+      if (window.gsap && window.ScrollTrigger && !reducedMotionMedia.matches) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        intro
+          .from('.clock', { y: -24, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' })
+          .from('#globe', { scale: 0.85, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, '-=0.4')
+          .from('h1', { letterSpacing: '0.2em', opacity: 0, duration: 0.8, clearProps: 'letterSpacing,opacity' }, '-=0.5')
+          .from('.sub, #hero .btn', { y: 18, opacity: 0, stagger: 0.08, duration: 0.55, clearProps: 'transform,opacity' }, '-=0.4');
+
+        gsap.from('.profile-wrap', {
+          y: 24,
+          opacity: 0,
+          duration: 0.8,
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#sobre', start: 'top 85%', once: true }
+        });
+
+        gsap.utils.toArray('.bar i').forEach(function (bar) {
+          gsap.from(bar, {
+            width: 0,
+            duration: 1.1,
+            ease: 'power2.out',
+            clearProps: 'width',
+            scrollTrigger: { trigger: bar, start: 'top 92%', once: true }
+          });
+        });
+
+        gsap.from('.tl article', {
+          x: -20,
+          opacity: 0,
+          stagger: 0.16,
+          duration: 0.65,
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.tl', start: 'top 88%', once: true }
+        });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+        }
+      }
+    });
   </script>
 </body>
+
+</html>
+
 
 </html>
