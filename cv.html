@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>CV · Angelo Rojas Palacios</title>
+  <meta name="description"
+    content="Currículum vitae de Angelo Rojas Palacios, desarrollador web egresado del IESTP Antenor Orrego Espinoza en Lima, Perú.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23130e08' stroke='%23ff9d00' stroke-width='4'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='40' fill='%23ff9d00'%3E%CE%BB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d2326;
+      --mut: #4d5a5f;
+      --ac: #983f00;
+      --ac-soft: #f7efe8;
+      --line: #d6dcd8;
+      --bg-page: #ecefee;
+      --paper: #ffffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 9.1pt;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior solo visible en pantalla */
+    .toolbar {
+      max-width: 210mm;
+      margin: 18px auto 12px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1.5px solid var(--ac);
+      transition: background .2s, color .2s;
+    }
+
+    .toolbar .btn-back {
+      background: #fff;
+      color: var(--ac);
+    }
+
+    .toolbar .btn-back:hover {
+      background: var(--ac-soft);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toolbar .btn-print {
+      background: var(--ac);
+      color: #fff;
+    }
+
+    .toolbar .btn-print:hover {
+      background: #7d3400;
+      border-color: #7d3400;
+    }
+
+    /* Hoja A4 */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 28px;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .accent-bar {
+      flex-shrink: 0;
+      height: 5mm;
+      background: linear-gradient(90deg, #130e08 0%, #130e08 66%, var(--ac) 66%, var(--ac) 100%);
+    }
+
+    /* Encabezado */
+    header {
+      flex-shrink: 0;
+      padding: 8.5mm 15mm 6.5mm;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10mm;
+      align-items: center;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .name-block h1 {
+      margin: 0;
+      font-family: "Rajdhani", "Segoe UI", sans-serif;
+      font-size: 29pt;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .role {
+      margin: 4px 0 10px;
+      font-family: "Rajdhani", "Segoe UI", sans-serif;
+      font-size: 13.5pt;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ac);
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 8.9pt;
+      color: var(--mut);
+    }
+
+    .contact-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .contact-list a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-list a:hover {
+      color: var(--ac);
+      border-color: var(--ac);
+    }
+
+    .photo-frame {
+      width: 27mm;
+      height: 34mm;
+      border: 2px solid var(--ac);
+      padding: 2px;
+      background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+
+    /* Cuerpo 2 columnas */
+    main {
+      flex: 1 1 auto;
+      padding: 6.5mm 15mm 5mm;
+      display: grid;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 10mm;
+      align-items: start;
+    }
+
+    section {
+      margin-bottom: 5.5mm;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      padding-bottom: 3px;
+      font-family: "Rajdhani", "Segoe UI", sans-serif;
+      font-size: 11.8pt;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ac);
+      border-bottom: 1.5px solid var(--ac);
+    }
+
+    p {
+      margin: 0 0 6px;
+      text-align: left;
+    }
+
+    .entry {
+      margin-bottom: 9px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .entry-sub {
+      margin: 1px 0 4px;
+      font-size: 9.1pt;
+      font-weight: 600;
+      color: var(--ac);
+    }
+
+    .entry ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      color: var(--ink);
+    }
+
+    .entry li {
+      margin-bottom: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0 6px;
+      font-size: 7.1pt;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ac);
+      border: 1px solid var(--ac);
+      border-radius: 2px;
+      line-height: 1.4;
+    }
+
+    .project {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project:first-of-type {
+      padding-top: 1px;
+    }
+
+    .project:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project p {
+      margin: 2px 0 4px;
+      font-size: 8.6pt;
+      color: var(--mut);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tags span {
+      font-size: 7.6pt;
+      font-weight: 600;
+      padding: 1px 6px;
+      background: var(--ac-soft);
+      color: var(--ac);
+      border-radius: 2px;
+    }
+
+    .note {
+      margin-top: 5px;
+      font-size: 7.6pt;
+      color: var(--mut);
+      font-style: italic;
+    }
+
+    /* Lateral */
+    .side-box {
+      padding: 10px 12px;
+      background: #f8f9f8;
+      border-left: 3px solid var(--ac);
+      margin-bottom: 5.5mm;
+    }
+
+    .side-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill {
+      margin-bottom: 9px;
+    }
+
+    .skill:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.9pt;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .skill-head span {
+      color: var(--ac);
+      font-weight: 700;
+    }
+
+    .meter {
+      height: 5px;
+      background: #dfe4e1;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      background: var(--ac);
+      width: var(--v);
+    }
+
+    .stack-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .stack-list li {
+      font-size: 8.4pt;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 2px;
+    }
+
+    .cert-item p {
+      margin: 2px 0 0;
+      font-size: 8.9pt;
+      color: var(--mut);
+    }
+
+    .cert-status {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--ac);
+    }
+
+    footer {
+      flex-shrink: 0;
+      padding: 4mm 15mm 5mm;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: var(--mut);
+    }
+
+    footer a {
+      color: var(--ac);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Ajustes para impresión / PDF */
+    @media print {
+      body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        box-shadow: none;
+      }
+
+      header {
+        grid-template-columns: 1fr auto;
+      }
+
+      .photo-frame {
+        order: 0;
+      }
+
+      main {
+        grid-template-columns: 1.52fr 1fr;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .toolbar {
+        margin: 12px 12px 10px;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: 0;
+        margin: 0 12px 24px;
+      }
+
+      header {
+        padding: 20px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .photo-frame {
+        order: -1;
+      }
+
+      main {
+        padding: 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      footer {
+        padding: 14px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <a class="btn-back" href="index.html">← Volver al portafolio</a>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-back" onclick="window.print()">Imprimir</button>
+      <a class="btn-print" href="CV_Angelo_Rojas_Palacios.pdf" download="CV_Angelo_Rojas_Palacios.pdf">Descargar PDF</a>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <div class="accent-bar" aria-hidden="true"></div>
+
+    <header>
+      <div class="name-block">
+        <h1>Angelo Rojas Palacios</h1>
+        <p class="role">Desarrollador Web</p>
+        <ul class="contact-list">
+          <li><strong>Ubicación:</strong> Lima, Perú</li>
+          <li><strong>Correo:</strong> <a
+              href="mailto:angelo.rojas.ci@iestpantenororrego.edu.pe">angelo.rojas.ci@iestpantenororrego.edu.pe</a>
+          </li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/angelorojasci-dev" target="_blank"
+              rel="noopener noreferrer">github.com/angelorojasci-dev</a></li>
+          <li><strong>Portafolio:</strong> <a href="https://angelorojasci-dev.github.io/Miportafolio/" target="_blank"
+              rel="noopener noreferrer">angelorojasci-dev.github.io/Miportafolio</a></li>
+        </ul>
+      </div>
+
+      <div class="photo-frame">
+        <img src="img/angelo-rojas.jpg" width="941" height="1672" alt="Foto de perfil de Angelo Rojas Palacios">
+      </div>
+    </header>
+
+    <main>
+      <div class="col-main">
+        <section>
+          <h2>Perfil Profesional</h2>
+          <p>Desarrollador web egresado del Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza,
+            residente en Lima, Perú. Enfocado en crear páginas y sistemas web funcionales, claros y bien estructurados,
+            abarcando desde el maquetado en HTML hasta la lógica con JavaScript, PHP y bases de datos (SQL).</p>
+          <p>Utilizo herramientas de inteligencia artificial como apoyo para prototipar con agilidad, resolver dudas
+            técnicas y validar ideas, complementando mi perfil con formación continua en Google IA.</p>
+        </section>
+
+        <section>
+          <h2>Experiencia</h2>
+          <div class="entry">
+            <h3 class="entry-title">Ayudante del área de computación</h3>
+            <p class="entry-sub">I.E. 6091 César Vallejo</p>
+            <ul>
+              <li>Soporte técnico y mantenimiento de los equipos del aula de cómputo.</li>
+              <li>Apoyo a docentes y estudiantes en el uso de herramientas digitales.</li>
+              <li>Instalación y configuración de programas para las clases.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Formación Académica</h2>
+          <div class="entry">
+            <h3 class="entry-title">Egresado en Computación / Desarrollo Web</h3>
+            <p class="entry-sub">Instituto de Educación Superior Tecnológico Público Antenor Orrego Espinoza</p>
+            <ul>
+              <li>Formación técnica profesional con enfoque en computación y desarrollo web.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Proyectos de Portafolio</h2>
+          <div class="project">
+            <h3 class="entry-title">Calendario Feriado</h3>
+            <p>Página web para consultar los feriados y días festivos del año de forma rápida, con las fechas
+              organizadas y fáciles de ubicar.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+
+          <div class="project">
+            <h3 class="entry-title">Calculadora de Índice de Masa Corporal</h3>
+            <p>Página web que calcula el IMC a partir del peso y la altura e indica el rango correspondiente (bajo peso,
+              normal, sobrepeso u obesidad) al instante.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+
+          <div class="project">
+            <h3 class="entry-title">Agenda escolar</h3>
+            <p>Gestor de tareas y horarios para estudiantes, con cuentas de usuario y datos guardados en base de
+              datos.</p>
+            <div class="tags"><span>PHP</span><span>SQL</span><span>JavaScript</span></div>
+          </div>
+
+          <div class="project">
+            <h3 class="entry-title">Landing Page El PAN DIVINO</h3>
+            <p>Página web de presentación (landing page) para El Pan Divino, pensada para mostrar el negocio, sus
+              productos y la forma de contactarlo.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+
+          <div class="project">
+            <h3 class="entry-title">Proyecto Berryx</h3>
+            <p>Sitio web de presentación con identidad visual propia, contenido organizado por secciones y navegación
+              sencilla, adaptado a computadora y celular.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <div class="side-box">
+          <h2>Habilidades</h2>
+          <div class="skill">
+            <div class="skill-head"><strong>HTML</strong><span>90%</span></div>
+            <div class="meter"><i style="--v:90%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><strong>IA aplicada al desarrollo</strong><span>85%</span></div>
+            <div class="meter"><i style="--v:85%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><strong>JavaScript</strong><span>75%</span></div>
+            <div class="meter"><i style="--v:75%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><strong>Diseño de páginas web</strong><span>75%</span></div>
+            <div class="meter"><i style="--v:75%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><strong>PHP</strong><span>70%</span></div>
+            <div class="meter"><i style="--v:70%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><strong>Bases de datos (SQL)</strong><span>70%</span></div>
+            <div class="meter"><i style="--v:70%"></i></div>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <h2>Tecnologías</h2>
+          <ul class="stack-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>PHP</li>
+            <li>SQL / MySQL</li>
+            <li>IA generativa</li>
+          </ul>
+        </div>
+
+        <div class="side-box">
+          <h2>Certificaciones</h2>
+          <div class="cert-item">
+            <h3 class="entry-title">Certificaciones de Google IA</h3>
+            <p>Programa del banco Santander</p>
+            <span class="cert-status">En curso</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Angelo Rojas Palacios · Lima, Perú</span>
+      <a href="https://angelorojasci-dev.github.io/Miportafolio/">angelorojasci-dev.github.io/Miportafolio</a>
+    </footer>
+  </article>
+</body>
+
+</html>
